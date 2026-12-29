@@ -3,12 +3,7 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
-  images: {
-    // Demo photography. Replace/extend with your real image CDN host(s).
-    remotePatterns: [{ protocol: "https", hostname: "images.unsplash.com", pathname: "/photo-*" }],
-    formats: ["image/avif", "image/webp"],
-    qualities: [60, 75],
-  },
+  images: { loader: "custom", loaderFile: "./lib/image-loader.ts" },
   turbopack: {
     rules: {
       "*.css": {
